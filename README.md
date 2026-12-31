@@ -2,7 +2,11 @@
 
 I build AI agents. CS undergrad at Manipal University Jaipur, graduating in 2027.
 
-[Portfolio](https://anshagrawal.netlify.app) · [LinkedIn](https://www.linkedin.com/in/anshagrawall/) · [X](https://x.com/aaahhhhhh_nsh) · [Dev.to](https://dev.to/anshagrawal) · [Medium](https://medium.com/@anshagrawal148) · [Email](mailto:anshagrawal148@gmail.com)
+[Portfolio](https://anshagrawal.netlify.app) · [LinkedIn](https://www.linkedin.com/in/anshagrawall/) · [X](https://x.com/aaahhhhhh_nsh) · [Medium](https://medium.com/@anshagrawal148) · [Email](mailto:anshagrawal148@gmail.com)
+
+![Profile views](https://komarev.com/ghpvc/?username=AnshAggr1303&label=Profile%20views&color=0969da&style=flat)
+
+<a href="https://anshagrawal.netlify.app"><img src="https://raw.githubusercontent.com/AnshAggr1303/ai-portfolio/main/assets/readme-photo.png" width="600" alt="My AI portfolio: ask it anything about me"></a>
 
 ## Currently building
 
@@ -22,11 +26,9 @@ Try [Smart Inventory live](https://smart-inventory-rho.vercel.app).
 
 **Hackathons:** 1st at The Hackathon (MUJ) · 3rd at Assesli (Study Buddy) · 4th in ML at IIT Kanpur Techkriti '25 · 4th at CODESTORM (BITS Goa)
 
-## This week's verdict
+## Writing
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/verdict-dark.svg"><img src="assets/verdict-light.svg" width="100%" alt="My GitHub contributions this week against last week, with a verdict"></picture>
-
-AgentTrial's idea, [applied to me](scripts/verdict.py). Redrawn every night.
+- [**How we scored 0.98 in the Amazon ML Challenge 2026**](https://medium.com/@anshagrawal148/how-we-scored-0-98-in-the-amazon-ml-challenge-2026-abb0b8c55a33): matching messy business records across sources. Team ReLu, rank 1,058 of 32,000+ teams.
 
 ## On GitHub
 
