@@ -11,7 +11,7 @@ on:
   workflow_dispatch: # adds a "Run workflow" button
   push:
     branches: [main]
-    paths: [.github/workflows/metrics.yml]
+    paths: [.github/workflows/metrics.yml, scripts/verdict.py]
 
 concurrency:
   group: metrics
@@ -24,7 +24,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+
+      # Runs first: the steps below push to main too, which would leave this checkout behind.
+      - name: This week's verdict
+        env:
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+        run: |
+          python3 scripts/verdict.py
+          git add assets/verdict-*.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update this week's verdict"
+          git push
+
       - name: Intro
+        if: success() || failure() # one failing card shouldn't stop the rest
         uses: gh-metrics/metrics@916bde533ddec5a39a4ac194e9155553f0a5ab16
         with:
           token: ${{ secrets.METRICS_TOKEN }}
@@ -32,12 +50,12 @@ jobs:
           filename: assets/metrics.intro.svg
           config_timezone: Asia/Kolkata
           retries: 3
-          base: header, activity, community
+          base: header, activity
           plugin_introduction: yes
           plugin_introduction_title: no
 
       - name: Commit calendar
-        if: success() || failure() # one failing card shouldn't stop the rest
+        if: success() || failure()
         uses: gh-metrics/metrics@916bde533ddec5a39a4ac194e9155553f0a5ab16
         with:
           token: ${{ secrets.METRICS_TOKEN }}
@@ -122,7 +140,8 @@ jobs:
           retries: 3
           template: repository
           repo: agenttrial
-          base: header
+          base: ""
           plugin_introduction: yes
           plugin_introduction_title: no
           plugin_followup: yes # issues and pull requests, open vs done
+          plugin_languages: yes
