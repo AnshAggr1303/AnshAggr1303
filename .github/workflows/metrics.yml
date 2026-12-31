@@ -1,0 +1,128 @@
+# Redraws the metrics cards in README.md once a day.
+# Needs one repository secret, METRICS_TOKEN: a classic personal access token with NO scopes ticked.
+#
+# gh-metrics is the maintained fork of lowlighter/metrics, which stopped in Dec 2023.
+# It's pinned to one commit, so a change over there can't reach this repo unreviewed.
+name: Metrics
+
+on:
+  schedule:
+    - cron: "17 20 * * *" # 01:47 IST
+  workflow_dispatch: # adds a "Run workflow" button
+  push:
+    branches: [main]
+    paths: [.github/workflows/metrics.yml]
+
+concurrency:
+  group: metrics
+
+permissions:
+  contents: write # lets the job commit the SVGs
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Intro
+        uses: gh-metrics/metrics@916bde533ddec5a39a4ac194e9155553f0a5ab16
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: AnshAggr1303
+          filename: assets/metrics.intro.svg
+          config_timezone: Asia/Kolkata
+          retries: 3
+          base: header, activity, community
+          plugin_introduction: yes
+          plugin_introduction_title: no
+
+      - name: Commit calendar
+        if: success() || failure() # one failing card shouldn't stop the rest
+        uses: gh-metrics/metrics@916bde533ddec5a39a4ac194e9155553f0a5ab16
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: AnshAggr1303
+          filename: assets/metrics.calendar.svg
+          config_timezone: Asia/Kolkata
+          retries: 3
+          base: ""
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+
+      - name: Achievements
+        if: success() || failure()
+        uses: gh-metrics/metrics@916bde533ddec5a39a4ac194e9155553f0a5ab16
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: AnshAggr1303
+          filename: assets/metrics.achievements.svg
+          config_timezone: Asia/Kolkata
+          retries: 3
+          base: ""
+          plugin_achievements: yes
+          plugin_achievements_display: compact
+          plugin_achievements_threshold: C
+          plugin_achievements_secrets: no
+
+      - name: Recent activity
+        if: success() || failure()
+        uses: gh-metrics/metrics@916bde533ddec5a39a4ac194e9155553f0a5ab16
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: AnshAggr1303
+          filename: assets/metrics.activity.svg
+          config_timezone: Asia/Kolkata
+          retries: 3
+          base: ""
+          plugin_activity: yes
+          plugin_activity_limit: 5
+          plugin_activity_days: 30
+          plugin_activity_visibility: public
+          plugin_activity_filter: pr, issue, review, release, fork
+
+      - name: Languages
+        if: success() || failure()
+        uses: gh-metrics/metrics@916bde533ddec5a39a4ac194e9155553f0a5ab16
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: AnshAggr1303
+          filename: assets/metrics.languages.svg
+          config_timezone: Asia/Kolkata
+          retries: 3
+          base: ""
+          plugin_languages: yes
+          plugin_languages_limit: 6
+          plugin_languages_details: percentage
+          plugin_languages_ignored: html, css, jupyter notebook # these drown out the real code
+
+      - name: Coding hours
+        if: success() || failure()
+        uses: gh-metrics/metrics@916bde533ddec5a39a4ac194e9155553f0a5ab16
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: AnshAggr1303
+          filename: assets/metrics.habits.svg
+          config_timezone: Asia/Kolkata
+          retries: 3
+          base: ""
+          plugin_habits: yes
+          plugin_habits_days: 30
+          plugin_habits_facts: no
+          plugin_habits_charts: yes
+          plugin_habits_languages_limit: 0
+
+      - name: AgentTrial
+        if: success() || failure()
+        uses: gh-metrics/metrics@916bde533ddec5a39a4ac194e9155553f0a5ab16
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: AnshAggr1303
+          filename: assets/metrics.agenttrial.svg
+          config_timezone: Asia/Kolkata
+          retries: 3
+          template: repository
+          repo: agenttrial
+          base: header
+          plugin_introduction: yes
+          plugin_introduction_title: no
+          plugin_followup: yes # issues and pull requests, open vs done
